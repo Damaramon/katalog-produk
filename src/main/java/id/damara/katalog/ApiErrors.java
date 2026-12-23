@@ -22,7 +22,16 @@ class ApiErrors {
     ResponseEntity<?> invalid(BindException ex) {
         var fields = new LinkedHashMap<String, String>();
         for (var err : ex.getFieldErrors()) {
-            fields.putIfAbsent(err.getField(), err.isBindingFailure() ? "Format salah" : err.getDefaultMessage());
+            var msg = err.getDefaultMessage();
+            if (err.isBindingFailure()) {
+                msg = switch (err.getField()) {
+                    case "minPrice" -> "Harga minimum harus berupa angka.";
+                    case "maxPrice" -> "Harga maksimum harus berupa angka.";
+                    case "page" -> "Nomor halaman harus berupa bilangan bulat.";
+                    default -> "Format input salah.";
+                };
+            }
+            fields.putIfAbsent(err.getField(), msg);
         }
         return ResponseEntity.badRequest().body(Map.of("message", "Cek kembali inputnya", "fields", fields));
     }

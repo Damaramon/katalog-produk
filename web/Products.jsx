@@ -15,8 +15,8 @@ export default function Products({ email, refresh }) {
   const [error, setError] = useState('')
   const [dialog, setDialog] = useState(null)
   const [msg, setMsg] = useState('')
-  const filtered = Boolean(q.name || q.minPrice || q.maxPrice)
-  const pages = data ? Math.ceil(data.total / data.size) : 0
+  const adaFilter = Boolean(q.name || q.minPrice || q.maxPrice)
+  const jmlPage = data ? Math.ceil(data.total / data.size) : 0
 
   useEffect(() => {
     const ctrl = new AbortController()
@@ -135,15 +135,15 @@ export default function Products({ email, refresh }) {
               <button disabled={q.page === 1} onClick={() => setQ({ ...q, page: q.page - 1 })}>
                 Sebelumnya
               </button>
-              <span>{q.page} / {pages}</span>
-              <button disabled={q.page >= pages} onClick={() => setQ({ ...q, page: q.page + 1 })}>
+              <span>{q.page} / {jmlPage}</span>
+              <button disabled={q.page >= jmlPage} onClick={() => setQ({ ...q, page: q.page + 1 })}>
                 Berikutnya
               </button>
             </div>
           </div>
         </> : <div className="empty">
-          <h2>{filtered ? 'Produk tidak ditemukan' : 'Belum ada produk'}</h2>
-          {filtered ? <button className="link" onClick={reset}>Hapus filter</button> :
+          <h2>{adaFilter ? 'Produk tidak ditemukan' : 'Belum ada produk'}</h2>
+          {adaFilter ? <button className="link" onClick={reset}>Hapus filter</button> :
             <p>Klik Tambah produk untuk mengisi katalog.</p>}
         </div>)}
       </section>

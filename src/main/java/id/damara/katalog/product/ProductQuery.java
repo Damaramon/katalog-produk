@@ -5,10 +5,13 @@ import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 record ProductQuery(
-        @Size(max = 120) String name,
-        @PositiveOrZero @Digits(integer = 12, fraction = 2) BigDecimal minPrice,
-        @PositiveOrZero @Digits(integer = 12, fraction = 2) BigDecimal maxPrice,
-        @Min(1) @Max(1000000) Integer page
+        @Size(max = 120, message = "Nama produk maksimal 120 karakter.") String name,
+        @PositiveOrZero(message = "Harga minimum tidak boleh negatif.")
+        @Digits(integer = 12, fraction = 2, message = ProductForm.FORMAT_HARGA) BigDecimal minPrice,
+        @PositiveOrZero(message = "Harga maksimum tidak boleh negatif.")
+        @Digits(integer = 12, fraction = 2, message = ProductForm.FORMAT_HARGA) BigDecimal maxPrice,
+        @Min(value = 1, message = "Halaman dimulai dari 1.")
+        @Max(value = 1000000, message = "Nomor halaman terlalu besar.") Integer page
 ) {
     ProductQuery {
         name = name == null ? "" : name.strip();

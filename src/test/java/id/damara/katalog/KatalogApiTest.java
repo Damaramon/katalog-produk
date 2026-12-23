@@ -51,6 +51,13 @@ class KatalogApiTest {
     }
 
     @Test
+    void faviconTanpaLogin() throws Exception {
+        mvc.perform(get("/icon.svg"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith("image/svg+xml"));
+    }
+
+    @Test
     void loginSessionDanLogout() throws Exception {
         mvc.perform(get(PRODUCTS)).andExpect(status().isUnauthorized());
         mvc.perform(post("/api/auth/register").contentType(APPLICATION_JSON).content("{}"))
@@ -78,8 +85,8 @@ class KatalogApiTest {
     @Test
     void validasiRegister() throws Exception {
         var res = call(post("/api/auth/register").content("{\"email\":\"x\",\"password\":\"123\"}"), 400);
-        assertTrue(res.path("fields").has("email"));
-        assertTrue(res.path("fields").has("password"));
+        assertEquals("Format email salah.", res.at("/fields/email").asText());
+        assertEquals("Password minimal 8 karakter dan maksimal 72 byte.", res.at("/fields/password").asText());
         var panjang = "é".repeat(40);
         call(post("/api/auth/register").content("{\"email\":\"a@example.com\",\"password\":\"" + panjang + "\"}"), 400);
     }
@@ -139,14 +146,23 @@ class KatalogApiTest {
     void validasiInputProduk() throws Exception {
         daftar("input@example.com");
         var res = call(post(PRODUCTS).content("{\"name\":\" \",\"price\":-10}"), 400);
-        assertTrue(res.path("fields").has("name"));
-        assertTrue(res.path("fields").has("price"));
-        call(post(PRODUCTS).content("{\"name\":\"Teh\",\"price\":1.123}"), 400);
+        assertEquals("Nama produk wajib diisi.", res.at("/fields/name").asText());
+        assertEquals("Harga tidak boleh negatif.", res.at("/fields/price").asText());
+        var harga = call(post(PRODUCTS).content("{\"name\":\"Teh\",\"price\":1.123}"), 400);
+        assertEquals("Harga maksimal 12 digit sebelum koma dan 2 angka desimal.", harga.at("/fields/price").asText());
         call(post(PRODUCTS).content("{\"id\":5,\"name\":\"Teh\",\"price\":5}"), 400);
         call(get(PRODUCTS + "/abc"), 400);
         call(get(PRODUCTS).param("page", "0"), 400);
-        call(get(PRODUCTS).param("minPrice", "abc"), 400);
         call(get(PRODUCTS).param("minPrice", "5").param("maxPrice", "2"), 400);
+    }
+
+    @Test
+    void formatFilterSalah() throws Exception {
+        daftar("filter@example.com");
+        var res = call(get(PRODUCTS).param("minPrice", "abc").param("maxPrice", "xyz").param("page", "1.5"), 400);
+        assertEquals("Harga minimum harus berupa angka.", res.at("/fields/minPrice").asText());
+        assertEquals("Harga maksimum harus berupa angka.", res.at("/fields/maxPrice").asText());
+        assertEquals("Nomor halaman harus berupa bilangan bulat.", res.at("/fields/page").asText());
     }
 
     @Test

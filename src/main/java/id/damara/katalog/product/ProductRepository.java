@@ -31,9 +31,9 @@ class ProductRepository {
         params.put("owner", owner);
         String where = " from products where owner_email = :owner";
         if (!q.name().isBlank()) {
-            String term = q.name().replace("!", "!!").replace("%", "!%").replace("_", "!_");
-            where += " and lower(name) like lower(:term) escape '!'";
-            params.put("term", "%" + term + "%");
+            String nama = q.name().replace("!", "!!").replace("%", "!%").replace("_", "!_");
+            where += " and lower(name) like lower(:nama) escape '!'";
+            params.put("nama", "%" + nama + "%");
         }
         if (q.minPrice() != null) {
             where += " and price >= :min";
@@ -45,10 +45,11 @@ class ProductRepository {
         }
 
         int total = db.sql("select count(*)" + where).params(params).query(Integer.class).single();
-        var items = db.sql("select " + COLUMNS + where + " order by id desc limit :size offset :skip")
-                .params(params).param("size", SIZE).param("skip", (q.page() - 1) * SIZE)
+        int skip = (q.page() - 1) * SIZE;
+        var hasil = db.sql("select " + COLUMNS + where + " order by id desc limit :size offset :skip")
+                .params(params).param("size", SIZE).param("skip", skip)
                 .query(mapper).list();
-        return new ProductPage(List.copyOf(items), q.page(), SIZE, total);
+        return new ProductPage(List.copyOf(hasil), q.page(), SIZE, total);
     }
 
     Optional<Product> find(String owner, int id) {

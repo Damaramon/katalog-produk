@@ -11,6 +11,8 @@ mvn spring-boot:run
 ```
 
 App jalan di [localhost:8090](http://localhost:8090). Database H2 ada di folder `data/`.
+Default `PORT=8090` dan `COOKIE_SECURE=false`. Untuk HTTPS, set `COOKIE_SECURE=true`.
+Password minimal 8 karakter dan maksimal 72 byte (UTF-8).
 
 ## Test
 

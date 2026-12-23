@@ -17,8 +17,8 @@ export async function api(url, { method = 'GET', data, signal } = {}) {
     if (res.status === 403 || (res.status === 401 && url !== 'auth/login')) {
       window.dispatchEvent(new Event('session-expired'))
     }
-    const [field, msg] = Object.entries(json?.fields || {})[0] || []
-    throw new Error(field ? field + ' ' + msg : json?.message || 'Request gagal, coba lagi.')
+    const [msg] = Object.values(json?.fields || {})
+    throw new Error(msg || json?.message || 'Request gagal, coba lagi.')
   }
   if (url === 'auth/session') csrf = json.csrfToken
   return json

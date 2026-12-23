@@ -40,28 +40,28 @@ class ProductService {
     }
 
     Product create(String owner, ProductForm req) {
-        Product item = repo.insert(owner, req);
+        Product produk = repo.insert(owner, req);
         pages.invalidate(owner);
-        log.info("Tambah produk id={}", item.id());
-        return item;
+        log.info("Tambah produk id={}", produk.id());
+        return produk;
     }
 
     Product update(String owner, int id, ProductForm req) {
-        Product item = repo.update(owner, id, req).orElseThrow(this::notFound);
-        clear(owner, id);
+        Product produk = repo.update(owner, id, req).orElseThrow(this::notFound);
+        hapusCache(owner, id);
         log.info("Update produk id={}", id);
-        return item;
+        return produk;
     }
 
     void delete(String owner, int id) {
         if (!repo.delete(owner, id)) {
             throw notFound();
         }
-        clear(owner, id);
+        hapusCache(owner, id);
         log.info("Hapus produk id={}", id);
     }
 
-    private void clear(String owner, int id) {
+    private void hapusCache(String owner, int id) {
         pages.invalidate(owner);
         details.invalidate(new Key(owner, id));
     }
