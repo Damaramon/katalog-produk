@@ -1,0 +1,11 @@
+target/
+node_modules/
+data/
+*.log
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store
+/src/main/resources/static/app.js
+/src/main/resources/static/app.js.LEGAL.txt
