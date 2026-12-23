@@ -1,0 +1,167 @@
+:root {
+  font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+  color: #172d27;
+  background: #f5f7f6;
+  --green: #11624f;
+  --muted: #62726d;
+  --line: #dfe6e2;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+h1, h2, .brand { line-height: 1.2; }
+h1 { font-size: 30px; }
+h2 { font-size: 22px; }
+p, small { color: var(--muted); font-weight: 400; }
+button, input, textarea { font: inherit; color: inherit; }
+button, input, textarea {
+  padding: 10px 14px;
+  border-radius: 5px;
+  border: 1px solid #d6dfdb;
+  background: #fff;
+}
+button {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #f2f6f4; }
+button:disabled { opacity: .48; cursor: default; }
+.primary { color: white; background: var(--green); border-color: var(--green); padding-inline: 18px; }
+.primary:hover { background: #0a4d3e; }
+.link { border: 0; padding: 0; background: transparent; color: var(--green); }
+.link:hover { background: transparent; text-decoration: underline; }
+.remove { color: #ad3730; }
+.danger, .danger:hover { background: #af352b; color: #fff; border-color: transparent; }
+input, textarea { font-size: 15px; font-weight: 400; width: 100%; min-width: 0; }
+textarea { resize: vertical; display: block; }
+input::placeholder, textarea::placeholder { color: #7d8984; }
+:focus-visible { outline: 3px solid #79c9a97a; outline-offset: 2px; border-color: var(--green); }
+label { display: block; font-weight: 600; font-size: 14px; margin-top: 19px; }
+label input, label textarea { margin-top: 6px; }
+.account, .buttons, .bar, .actions {
+  display: flex;
+  align-items: center;
+}
+.brand { font-size: 24px; font-weight: 700; color: var(--green); }
+.error { color: #9b3128; margin-top: 14px; font-size: 14px; }
+
+.login { display: flex; align-items: center; justify-content: center; min-height: 100svh; padding: 24px; }
+.login-card {
+  width: min(430px, 100%);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 36px;
+}
+.login .brand { font-size: 21px; margin-bottom: 22px; }
+.login h1 { margin-bottom: 26px; }
+.login .primary { width: 100%; margin: 26px 0 20px; height: 46px; }
+.switch { text-align: center; font-size: 14px; color: var(--muted); }
+
+header { border-bottom: 1px solid var(--line); background: #fff; }
+.wrap { width: min(1100px, 92%); margin: auto; }
+.bar { justify-content: space-between; gap: 12px; }
+header .bar { height: 76px; }
+.account { gap: 20px; font-size: 14px; }
+.email { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw; }
+.catalog { padding: 50px 0 70px; }
+.title { margin-bottom: 26px; }
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.panel .error { margin: 20px 24px; }
+.filter {
+  display: grid;
+  grid-template-columns: 1fr 165px 165px auto auto;
+  gap: 12px;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.filter input { font-size: 14px; }
+.filter .link { margin-inline: 6px; }
+.apply { border-color: #b0cec2; color: var(--green); background: #f3faf6; }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+th, td { border-bottom: 1px solid #e9edea; padding: 17px 24px; }
+th { background: #f8faf9; color: var(--muted); font-weight: 600; font-size: 13px; padding-block: 13px; }
+th:first-child { width: 40%; }
+th:nth-child(2) { width: 23%; }
+th:last-child, td:last-child { width: 155px; text-align: right; }
+.buttons { justify-content: flex-end; gap: 18px; }
+.buttons .link { min-height: 36px; }
+.product { overflow-wrap: anywhere; }
+.product p {
+  font-size: 14px;
+  margin-top: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.price { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.date, .pagination { font-size: 14px; color: var(--muted); }
+.pagination { padding: 17px 24px; }
+.pagination button { padding: 7px 12px; }
+.pagination .buttons { gap: 15px; }
+.empty { padding: 80px 16px; text-align: center; color: var(--muted); }
+.empty h2 { margin-bottom: 8px; color: #243b31; font-size: 20px; }
+dialog {
+  width: min(470px, 94%);
+  border: none;
+  border-radius: 8px;
+  padding: 26px;
+  color: inherit;
+}
+dialog::backdrop { background: #0d211c66; }
+dialog p { margin-top: 16px; overflow-wrap: anywhere; }
+.actions { margin-top: 26px; justify-content: end; gap: 10px; }
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #193d33;
+  color: #fff;
+  padding: 13px 22px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .filter { grid-template-columns: 1fr 1fr auto auto; }
+  .search { grid-column: 1 / -1; }
+  th, td { padding-inline: 16px; }
+  th:first-child { width: 36%; }
+  th:last-child, td:last-child { width: 138px; }
+}
+@media (max-width: 680px) {
+  .login { padding: 16px; }
+  .login-card { padding: 28px 22px; }
+  .login h1 { font-size: 26px; }
+  header .bar { height: 62px; }
+  .brand { font-size: 23px; }
+  .account { gap: 14px; font-size: 13px; }
+  .catalog { padding-top: 28px; }
+  .title { margin-bottom: 18px; }
+  .title h1 { font-size: 22px; }
+  .title button { font-size: 13px; padding: 9px 11px; flex-shrink: 0; }
+  .filter { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 15px; gap: 10px; }
+  .filter input { padding-right: 6px; font-size: 13px; }
+  .filter > input { padding-left: 9px; }
+  table, tbody, td { display: block; width: auto; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 16px 16px 10px; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 0; }
+  td:last-child { width: auto; }
+  .product, .price { grid-column: 1 / -1; }
+  .date, .product p { font-size: 13px; }
+  .pagination { flex-direction: column; font-size: 13px; padding: 15px; }
+  .pagination .buttons { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .pagination button { font-size: 13px; padding: 8px; }
+  .empty { padding-block: 52px; }
+  dialog { padding: 19px; }
+}
